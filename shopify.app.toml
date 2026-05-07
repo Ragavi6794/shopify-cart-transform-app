@@ -1,0 +1,23 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "d8140b92a9d8341d9d7dc38efde7655d"
+name = "cart-transform"
+application_url = "https://shopify.dev/apps/default-app-home"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-07"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+# write_discounts: required for creating/updating discounts via GraphQL mutations
+# read_customers: needed to query customer data for eligibility checks
+# read_products: needed to query product data for discount targeting
+# read_shipping: needed to query shipping zones for shipping discounts
+scopes = "write_cart_transforms,write_products,read_products"
+
+[auth]
+redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]

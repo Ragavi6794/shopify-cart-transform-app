@@ -1,0 +1,27 @@
+query CartTransformRunInput {
+  cartTransform {
+    metafield(namespace: "custom", key: "bundle_configs") {
+      jsonValue
+    }
+  }
+  cart {
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          component_parent: metafield(namespace: "custom", key: "bundle_parent") {
+            value
+          }
+        }
+      }
+      cost {
+        amountPerQuantity {
+          amount
+        }
+      }
+    }
+  }
+}

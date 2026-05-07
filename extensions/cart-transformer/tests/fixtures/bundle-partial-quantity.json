@@ -1,0 +1,69 @@
+{
+  "payload": {
+    "export": "cart-transform-run",
+    "target": "cart.transform.run",
+    "input": {
+      "cartTransform": {
+        "metafield": {
+          "jsonValue": [
+            {
+              "id": "bundle_a_b",
+              "title": "Bundle (A + B)",
+              "parentVariantId": "gid://shopify/ProductVariant/BUNDLE_VARIANT_ID",
+              "discount": { "type": "fixedPerProduct", "value": 100 },
+              "components": [
+                { "variantId": "gid://shopify/ProductVariant/PRODUCT_A_VARIANT_ID", "quantity": 1 },
+                { "variantId": "gid://shopify/ProductVariant/PRODUCT_B_VARIANT_ID", "quantity": 1 }
+              ]
+            }
+          ]
+        }
+      },
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 2,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/PRODUCT_A_VARIANT_ID",
+              "component_parent": null
+            },
+            "cost": {
+              "amountPerQuantity": { "amount": "1000.00" }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "quantity": 1,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "id": "gid://shopify/ProductVariant/PRODUCT_B_VARIANT_ID",
+              "component_parent": null
+            },
+            "cost": {
+              "amountPerQuantity": { "amount": "500.00" }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "linesMerge": {
+            "parentVariantId": "gid://shopify/ProductVariant/BUNDLE_VARIANT_ID",
+            "title": "Bundle (A + B)",
+            "cartLines": [
+              { "cartLineId": "gid://shopify/CartLine/1", "quantity": 1 },
+              { "cartLineId": "gid://shopify/CartLine/2", "quantity": 1 }
+            ],
+            "price": {
+              "percentageDecrease": { "value": "13.33" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
